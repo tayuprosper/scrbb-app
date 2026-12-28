@@ -1,11 +1,18 @@
 // Every course on the website, with the words people search for.
-// Each course gets its own page at /courses/<slug>. Add new courses here.
+// Used by the homepage, /courses, /courses/<slug> and the sitemap. Add new courses here.
 
 export const SITE_URL = "https://www.scrbb-app.site";
 
-// Where the "Get the app" buttons on course pages go.
-// Put your APK or Play Store link here.
-export const DOWNLOAD_URL = "/";
+// Same names as the app's Ionicons, so covers look identical
+export type CoverIconName =
+  | "calculator"
+  | "sparkles"
+  | "shield-checkmark"
+  | "lock-closed"
+  | "school"
+  | "briefcase"
+  | "globe"
+  | "color-wand";
 
 export type Course = {
   slug: string;
@@ -13,6 +20,7 @@ export type Course = {
   blurb: string; // short line on cards
   plan: "free" | "pro";
   color: string;
+  icon: CoverIconName;
   comingSoon?: boolean;
   level: "Beginner" | "Intermediate";
 
@@ -35,6 +43,7 @@ export const COURSES: Course[] = [
     blurb: "Record money in and out, find your real profit, and learn how accounting works under OHADA.",
     plan: "free",
     color: "#16A34A",
+    icon: "calculator",
     level: "Beginner",
     seoTitle: "Free Accounting Course for Beginners in Cameroon (OHADA)",
     seoDescription:
@@ -68,6 +77,14 @@ export const COURSES: Course[] = [
         q: "Do I need to know accounting already?",
         a: "No. The course starts from zero and uses everyday examples from small businesses in Cameroon.",
       },
+      {
+        q: "What is the difference between OHADA and SYSCOHADA?",
+        a: "OHADA is the organisation that sets shared business law for 17 African countries, including Cameroon. SYSCOHADA is its accounting system: the rules and account numbers businesses use to keep their books.",
+      },
+      {
+        q: "How do I keep a simple cash book?",
+        a: "After every sale or expense, write the date, what it was for, the money in or out, and the new balance. At the end of the day, count your cash and check it matches the last balance.",
+      },
     ],
   },
   {
@@ -76,6 +93,7 @@ export const COURSES: Course[] = [
     blurb: "What cyber security is, the career paths in it, and the basics every path needs.",
     plan: "free",
     color: "#0284C7",
+    icon: "lock-closed",
     level: "Beginner",
     minutes: 72,
     seoTitle: "Learn Cyber Security in Cameroon: Free Beginner Course",
@@ -112,6 +130,10 @@ export const COURSES: Course[] = [
         q: "Will this course get me a job?",
         a: "It gives you the foundations and a clear roadmap. For hands-on job skills, continue with The Employable Defender.",
       },
+      {
+        q: "Is it legal to practise hacking in Cameroon?",
+        a: "Only on your own devices, on practice labs, or on systems you have written permission to test. Accessing someone else's system without permission is a crime under Cameroon's 2010 law on cyber security and cyber criminality.",
+      },
     ],
   },
   {
@@ -120,8 +142,9 @@ export const COURSES: Course[] = [
     blurb: "Use free AI tools to market, sell, serve customers and cut admin. No tech skills needed.",
     plan: "pro",
     color: "#5B4BFF",
+    icon: "sparkles",
     level: "Beginner",
-    seoTitle: "AI for Business in Cameroon: Use AI to Grow Your Business",
+    seoTitle: "AI for Business in Cameroon: Practical Course",
     seoDescription:
       "Learn to use free AI tools like ChatGPT to write posts, serve customers, sell more and save time. A practical course for business owners in Cameroon.",
     heading: "Use AI to grow your business, without the tech talk.",
@@ -152,6 +175,10 @@ export const COURSES: Course[] = [
         a: "No. The course uses tools that have free versions.",
       },
       {
+        q: "How can AI help me sell on WhatsApp?",
+        a: "Ask a free AI tool to draft product descriptions, status posts and replies to the questions customers ask most. Check and edit every draft before you send it, and never paste in customers' private details.",
+      },
+      {
         q: "How much does the course cost?",
         a: "The first 3 lessons are free. The rest is included in Scrbb Pro, which you pay for with MTN Mobile Money or Orange Money.",
       },
@@ -163,6 +190,7 @@ export const COURSES: Course[] = [
     blurb: "From idea to a live website with your own domain. No coding experience needed.",
     plan: "pro",
     color: "#EA580C",
+    icon: "globe",
     level: "Beginner",
     minutes: 103,
     seoTitle: "How to Build a Website in Cameroon, No Coding Needed",
@@ -209,9 +237,10 @@ export const COURSES: Course[] = [
     blurb: "Make AI write ideas, hooks, scripts and captions that sound like you.",
     plan: "pro",
     color: "#DB2777",
+    icon: "color-wand",
     level: "Intermediate",
     minutes: 99,
-    seoTitle: "Prompting for Creators: Use AI to Plan and Write Your Content",
+    seoTitle: "AI Prompts for TikTok and YouTube Creators: Course",
     seoDescription:
       "Write better AI prompts for TikTok, YouTube and Instagram: ideas, hooks, scripts, captions and thumbnails in your own voice. Course for creators.",
     heading: "Turn AI into your content team.",
@@ -255,6 +284,7 @@ export const COURSES: Course[] = [
     blurb: "Protect your phone, your accounts and your mobile money from scams.",
     plan: "free",
     color: "#0EA5A4",
+    icon: "shield-checkmark",
     level: "Beginner",
     seoTitle: "Stay Safe Online: Avoid Mobile Money Scams in Cameroon",
     seoDescription:
@@ -278,6 +308,14 @@ export const COURSES: Course[] = [
         q: "Is Stay Safe Online free?",
         a: "Yes, the whole course is free in the Scrbb app.",
       },
+      {
+        q: "What should I do if I've been scammed on MoMo or Orange Money?",
+        a: "Contact your operator straight away, using the number on its official website or app. Change your PIN, keep every message and transaction ID, and report it to the police. Be careful of anyone who offers to get your money back for a fee.",
+      },
+      {
+        q: "How do I spot a fake mobile money message?",
+        a: "Check your real balance yourself with the official app or USSD code, not from the message. Be suspicious if someone says they sent money by mistake, rushes you, or asks for your PIN or a code. Real operator staff never ask for your PIN.",
+      },
     ],
   },
   {
@@ -286,6 +324,7 @@ export const COURSES: Course[] = [
     blurb: "Hands-on cyber security skills that employers look for in a first hire.",
     plan: "pro",
     color: "#DC2626",
+    icon: "briefcase",
     level: "Intermediate",
     seoTitle: "Get Your First Cyber Security Job: Hands-On Course",
     seoDescription:
@@ -319,6 +358,7 @@ export const COURSES: Course[] = [
     blurb: "Plan lessons, prepare quizzes and save hours every week with AI.",
     plan: "pro",
     color: "#F59E0B",
+    icon: "school",
     level: "Beginner",
     comingSoon: true,
     seoTitle: "AI for Teachers in Cameroon (Coming Soon)",

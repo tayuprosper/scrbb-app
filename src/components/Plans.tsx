@@ -5,13 +5,12 @@ import GameButton from "./GameButton";
 const FREE = [
   "Every free course, in full",
   "The first 3 lessons of every Pro course",
-  "Quizzes, streaks and progress tracking",
+  "Quizzes and progress tracking",
 ];
 
 const PRO = [
   "Everything in Free",
   "Every lesson of every Pro course",
-  "Certificates when you finish a course",
   "New Pro courses as they're released",
 ];
 

@@ -11,7 +11,7 @@ export default function Hero() {
           <h1 className="sb-hero__title">Learn skills that pay, five minutes at a time.</h1>
           <p className="sb-hero__lead">
             Short, practical lessons on money, AI, business, careers and staying safe online, written for
-            Cameroon. Read a lesson, pass the quiz, keep your streak going.
+            Cameroon. Read a lesson, pass the quiz, move on to the next.
           </p>
 
           <div className="sb-hero__actions">
@@ -23,7 +23,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <p className="sb-hero__note">Free to download. Android only for now, iPhone later.</p>
+          <p className="sb-hero__note">Free to download ({DOWNLOAD.size}). Android only for now, iPhone later.</p>
         </div>
 
         <div className="sb-hero__visual">

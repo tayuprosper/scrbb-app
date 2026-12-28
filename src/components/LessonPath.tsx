@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { IoCheckmark, IoFlame, IoLogoAndroid, IoRibbon } from "react-icons/io5";
+import { IoCheckmark, IoLogoAndroid, IoMap } from "react-icons/io5";
 import { DOWNLOAD } from "@/lib/site";
 import { useInView } from "@/lib/useInView";
 import GameButton from "./GameButton";
@@ -34,7 +34,7 @@ const STOPS: Stop[] = [
   },
   {
     title: "Pass the quiz",
-    text: "Five quick questions lock in what you learned. Already know the topic? Take the quiz straight away and skip ahead.",
+    text: "Five quick questions lock in what you learned. Not there yet? Read the lesson again and retry.",
     visual: (
       <div className="sb-mini-quiz">
         <span>Assets and expenses increase with a…</span>
@@ -46,17 +46,13 @@ const STOPS: Stop[] = [
     ),
   },
   {
-    title: "Keep going, get certified",
-    text: "Come back each day to grow your streak. Finish a course and earn a certificate you can show employers and clients.",
+    title: "Keep going, see how far you are",
+    text: "Each quiz you pass opens the next lesson and fills in your path, so you always know what to do next.",
     visual: (
       <div className="sb-mini-streak">
-        <span className="sb-streak sb-streak--lg">
-          <IoFlame />
-          12 days
-        </span>
         <span className="sb-mini-cert">
-          <IoRibbon />
-          Certificate earned
+          <IoMap />
+          5 of 8 lessons done
         </span>
       </div>
     ),

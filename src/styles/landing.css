@@ -5,7 +5,7 @@
   --bg: #f7f7fb;
   --card: #ffffff;
   --ink: #1b1b2f;
-  --muted: #7a7a90;
+  --muted: #6b6b80;
   --line: #e6e6f0;
 
   --primary: #5b4bff;
@@ -759,6 +759,7 @@ html:has(.sb-page) {
   text-align: center;
 }
 
+.sb-head h1,
 .sb-head h2 {
   font-weight: 900;
   font-size: clamp(2rem, 4vw, 3rem);
@@ -1257,6 +1258,31 @@ html:has(.sb-page) {
   color: var(--ink);
 }
 
+/* The whole card opens the course page */
+.sb-course {
+  position: relative;
+}
+
+.sb-course h3 a {
+  text-decoration: none;
+}
+
+.sb-course h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.sb-course:hover {
+  border-color: var(--primary);
+}
+
+.sb-courses__all {
+  margin-top: 28px;
+  text-align: center;
+}
+
 /* Module cover (same as the app) */
 .sb-cover {
   position: relative;
@@ -1714,12 +1740,17 @@ html:has(.sb-page) {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 960px) {
-  .sb-nav__links {
+  /* Small screens keep only Courses. The other links are in the footer. */
+  .sb-nav__links a:not(.is-main) {
     display: none;
   }
 
+  .sb-nav__inner {
+    gap: 12px;
+  }
+
   .sb-nav__cta {
-    margin-left: auto;
+    padding: 9px 12px;
   }
 
   .sb-hero {
@@ -1856,5 +1887,12 @@ html:has(.sb-page) {
     transform: scale(0.9);
     transform-origin: top center;
     margin-bottom: -60px;
+  }
+}
+
+/* Very small phones: drop the icon so the whole button fits */
+@media (max-width: 350px) {
+  .sb-nav__cta svg {
+    display: none;
   }
 }

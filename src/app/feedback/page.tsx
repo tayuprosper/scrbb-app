@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Send feedback",
   description: "Tell the Scrbb team what you think: ideas, problems and courses you'd like to see.",
   alternates: { canonical: "/feedback" },
+  openGraph: { title: "Send feedback to Scrbb", url: "/feedback", siteName: "Scrbb", type: "website", images: ["/opengraph-image"] },
 };
 
 // scrbb-app.site/feedback

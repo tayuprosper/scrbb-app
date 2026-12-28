@@ -1,4 +1,4 @@
-import { IoCashOutline, IoFlashOutline, IoLocationOutline, IoTimeOutline } from "react-icons/io5";
+import { IoCashOutline, IoLocationOutline, IoRefreshOutline, IoTimeOutline } from "react-icons/io5";
 
 const POINTS = [
   {
@@ -17,9 +17,9 @@ const POINTS = [
     text: "No bank card needed. Pro is prepaid, so you're never charged without saying yes.",
   },
   {
-    icon: <IoFlashOutline />,
-    title: "Skip what you already know",
-    text: "Take a lesson's quiz first. Pass it and move on to something new.",
+    icon: <IoRefreshOutline />,
+    title: "Pick up where you stopped",
+    text: "Scrbb remembers the lessons you passed and shows you the next one.",
   },
 ];
 

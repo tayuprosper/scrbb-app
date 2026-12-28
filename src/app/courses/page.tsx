@@ -5,10 +5,17 @@ import { CourseCard, Shell } from "./CoursesShell";
 import s from "./courses.module.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "Online Courses to Learn Practical Skills in Cameroon | Scrbb" },
+  title: { absolute: "Online Courses in Cameroon: Free Lessons on Your Phone | Scrbb" },
   description:
-    "Free and Pro courses on your phone: cyber security, AI for business, accounting, building websites, content creation and online safety. Made for Cameroon.",
+    "Learn cyber security, AI for business, accounting, website building and online safety on your phone. Free courses and Pro courses, made for Cameroon.",
   alternates: { canonical: `${SITE_URL}/courses` },
+  openGraph: {
+    title: "Online Courses in Cameroon: Free Lessons on Your Phone",
+    description: "AI, accounting, cyber security, websites and online safety. Short lessons made for Cameroon.",
+    url: `${SITE_URL}/courses`,
+    siteName: "Scrbb",
+    type: "website",
+  },
 };
 
 // scrbb-app.site/courses

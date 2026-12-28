@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import JsonLd from "../../../components/JsonLd";
-import { COURSES, DOWNLOAD_URL, LIVE_COURSES, SITE_URL, getCourse } from "../../../lib/courseSeo";
+import JsonLd from "@/components/JsonLd";
+import ModuleCover from "@/components/ModuleCover";
+import { COURSES, LIVE_COURSES, SITE_URL, getCourse } from "@/lib/courseSeo";
+import { DOWNLOAD } from "@/lib/site";
 import { CourseCard, PlanTag, Shell } from "../CoursesShell";
 import s from "../courses.module.css";
 
@@ -33,7 +35,9 @@ export default async function CoursePage({ params }: Props) {
   if (!c) notFound();
 
   const count = c.lessons?.length;
-  const others = LIVE_COURSES.filter((o) => o.slug !== c.slug).slice(0, 3);
+  // The next three in the list, so every course gets linked from other pages
+  const at = LIVE_COURSES.findIndex((o) => o.slug === c.slug);
+  const others = [1, 2, 3].map((n) => LIVE_COURSES[(at + n) % LIVE_COURSES.length]);
   const url = `${SITE_URL}/courses/${c.slug}`;
 
   const courseData = {
@@ -67,7 +71,7 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <Shell>
-      <JsonLd data={courseData} />
+      {!c.comingSoon && <JsonLd data={courseData} />}
       <JsonLd data={breadcrumbs} />
 
       {/* Intro */}
@@ -107,16 +111,18 @@ export default async function CoursePage({ params }: Props) {
 
               {!c.comingSoon && (
                 <div className={s.ctaRow}>
-                  <a href={DOWNLOAD_URL} className={s.button}>
-                    {c.plan === "free" ? "Start free in the app" : "Try 3 lessons free"}
+                  <a href={DOWNLOAD.apkUrl} download className={s.button}>
+                    {c.plan === "free" ? "Download the app, learn free" : "Download, try 3 lessons free"}
                   </a>
-                  <p className={s.note}>Free to download. Android only for now.</p>
+                  <p className={s.note}>
+                    Android only for now, {DOWNLOAD.size}. <a href="#download">How to install</a>
+                  </p>
                 </div>
               )}
             </div>
 
-            <div className={s.cover} style={{ background: c.color }} aria-hidden="true">
-              {c.title}
+            <div className={s.cover} aria-hidden="true">
+              <ModuleCover color={c.color} icon={c.icon} height={300} radius={28} />
             </div>
           </div>
         </div>

@@ -5,6 +5,8 @@ Next.js (App Router). Every page is a folder in `src/app`:
 | Address | File |
 |---|---|
 | `/` | `src/app/page.tsx` |
+| `/courses` | `src/app/courses/page.tsx` |
+| `/courses/<slug>` | `src/app/courses/[slug]/page.tsx` |
 | `/feedback` | `src/app/feedback/page.tsx` |
 | `/robots.txt` | `src/app/robots.ts` |
 | `/sitemap.xml` | `src/app/sitemap.ts` |
@@ -23,5 +25,6 @@ Run `supabase-feedback.sql` once in the Supabase SQL editor (creates the feedbac
 
 ## Things you'll edit
 
-- `src/lib/site.ts`: APK link, version, store links, contact, course list
+- `src/lib/site.ts`: APK link, version, file size, store links, contact
+- `src/lib/courseSeo.ts`: every course. Adding one here updates the homepage, `/courses`, its own page, its share image and the sitemap
 - `src/styles/landing.css`: colours and styles (same tokens as the app)

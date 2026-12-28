@@ -18,12 +18,20 @@ const QA = [
     a: "Android shows this warning for every app installed from outside the Play Store, not just Scrbb. The app is safe as long as you download it from this website. Never install a Scrbb file someone forwards to you from elsewhere.",
   },
   {
+    q: "Do I need internet to learn?",
+    a: "Yes, Scrbb needs a connection to open lessons. They are mostly text, so they use far less data than video courses.",
+  },
+  {
+    q: "Do I get a certificate?",
+    a: "Not yet. Today Scrbb keeps a record of the lessons and quizzes you've passed. We'll say so here if certificates are added.",
+  },
+  {
     q: "How do I pay for Pro?",
     a: "In the app, open Plans, choose monthly, 3 months or yearly, and enter your MTN Mobile Money or Orange Money number. Approve the prompt on your phone and Pro starts straight away.",
   },
   {
     q: "What happens to my progress if my Pro plan ends?",
-    a: "You keep everything you've completed, including your certificates. You just can't open new Pro lessons until you renew.",
+    a: "You keep everything you've completed. You just can't open new Pro lessons until you renew.",
   },
 ];
 

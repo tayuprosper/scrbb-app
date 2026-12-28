@@ -19,7 +19,7 @@ export default function PhoneMockup() {
     <div
       className="sb-phone"
       role="img"
-      aria-label="The Scrbb app's Home screen, showing a lesson in progress and a 12-day streak"
+      aria-label="The Scrbb app's Home screen, showing a lesson in progress and the next courses"
     >
       <div className="sb-phone__screen">
         <div className="sb-phone__status">

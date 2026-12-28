@@ -43,7 +43,7 @@ export default function Download() {
             <GameButton href={DOWNLOAD.apkUrl} download variant="white" size="lg" icon={<IoLogoAndroid />}>
               Download for Android
             </GameButton>
-            <p className="sb-download__version">Version {DOWNLOAD.version} · APK file</p>
+            <p className="sb-download__version">Version {DOWNLOAD.version} · {DOWNLOAD.size} · APK file</p>
             <RoadRow total={6} done={0} onDark />
           </div>
 

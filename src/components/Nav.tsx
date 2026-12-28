@@ -16,7 +16,7 @@ export default function Nav() {
         <Logo />
         <nav className="sb-nav__links" aria-label="Main">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href}>
+            <a key={l.href} href={l.href} className={l.href === "/courses" ? "is-main" : undefined}>
               {l.label}
             </a>
           ))}

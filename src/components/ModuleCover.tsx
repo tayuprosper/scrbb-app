@@ -4,13 +4,14 @@ import {
   IoBook,
   IoBriefcase,
   IoCalculator,
+  IoColorWand,
+  IoGlobe,
   IoLockClosed,
   IoSchool,
   IoShieldCheckmark,
   IoSparkles,
-  IoTrendingUp,
 } from "react-icons/io5";
-import type { CoverIconName } from "@/lib/site";
+import type { CoverIconName } from "@/lib/courseSeo";
 
 const ICONS: Record<CoverIconName, IconType> = {
   calculator: IoCalculator,
@@ -19,8 +20,8 @@ const ICONS: Record<CoverIconName, IconType> = {
   "lock-closed": IoLockClosed,
   school: IoSchool,
   briefcase: IoBriefcase,
-  "trending-up": IoTrendingUp,
-  book: IoBook,
+  globe: IoGlobe,
+  "color-wand": IoColorWand,
 };
 
 export function CoverIcon({ name, size, color }: { name: CoverIconName; size: number; color?: string }) {
@@ -30,25 +31,12 @@ export function CoverIcon({ name, size, color }: { name: CoverIconName; size: nu
 type Props = {
   color: string;
   icon: CoverIconName;
-  imageUrl?: string;
   height?: number;
   radius?: number;
 };
 
 // Same cover as the app: colour block, soft circles, three dots, tilted white badge
-export default function ModuleCover({ color, icon, imageUrl, height = 140, radius = 18 }: Props) {
-  if (imageUrl) {
-    return (
-      <img
-        src={imageUrl}
-        alt=""
-        loading="lazy"
-        className="sb-cover sb-cover--img"
-        style={{ height, borderRadius: radius }}
-      />
-    );
-  }
-
+export default function ModuleCover({ color, icon, height = 140, radius = 18 }: Props) {
   const badge = Math.round(height * 0.62);
   return (
     <div className="sb-cover" style={{ height, borderRadius: radius, background: color }}>
