@@ -876,10 +876,14 @@ html:has(.sb-page) {
 
 /* ---------- Lesson anatomy ---------- */
 
+.sb-anatomy-col {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
 .sb-anatomy {
   display: grid;
   gap: 18px;
-  max-width: 900px;
 }
 
 .sb-anatomy__row {

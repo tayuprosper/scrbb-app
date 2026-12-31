@@ -5,15 +5,16 @@ export default function LessonAnatomy() {
   return (
     <section className="sb-section sb-section--tint">
       <div className="sb-wrap">
-        <div className="sb-head">
-          <h2>Every lesson follows the same simple recipe.</h2>
-          <p>
-            No long videos, no textbooks. This is the first lesson of Accounting Basics, exactly as it looks
-            on Scrbb.
-          </p>
-        </div>
+        <div className="sb-anatomy-col">
+          <div className="sb-head">
+            <h2>Every lesson follows the same simple recipe.</h2>
+            <p>
+              No long videos, no textbooks. This is the first lesson of Accounting Basics, exactly as it looks
+              on Scrbb.
+            </p>
+          </div>
 
-        <div className="sb-anatomy">
+          <div className="sb-anatomy">
           <div className="sb-anatomy__row">
             <p className="sb-anatomy__note">
               <strong>The hook.</strong> One line that tells you why this lesson matters.
@@ -71,6 +72,7 @@ export default function LessonAnatomy() {
                 </li>
               </ul>
             </div>
+          </div>
           </div>
         </div>
       </div>
