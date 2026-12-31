@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { IoSearch } from "react-icons/io5";
 import { createClient } from "@/lib/supabase/client";
 import ModuleCover from "@/components/ModuleCover";
 
@@ -58,7 +59,7 @@ export default function ExplorePage() {
       <h1 style={{ fontSize: 26, fontWeight: 800, color: "var(--ink)" }}>Explore Courses</h1>
 
       <div className="lp-phone-wrap" style={{ marginTop: 14 }}>
-        <span aria-hidden="true">🔎</span>
+        <IoSearch aria-hidden="true" color="var(--muted)" size={18} />
         <input
           placeholder="Search lessons and modules"
           value={query}
@@ -114,7 +115,9 @@ export default function ExplorePage() {
               <div className="lp-course-card__body">
                 <p className="lp-course-card__title" title={r.mod.title}>{r.mod.title}</p>
                 {r.mod.description && (
-                  <p style={{ fontSize: 13, color: "var(--muted)", margin: 0 }}>{r.mod.description}</p>
+                  <p className="lp-course-card__desc" title={r.mod.description}>
+                    {r.mod.description}
+                  </p>
                 )}
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                   {r.mod.level && (

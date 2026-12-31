@@ -400,6 +400,15 @@
   overflow: hidden;
   min-height: 2.6em;
 }
+.lp-course-card__desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 .lp-course-card__meta {
   font-size: 13px;
   color: var(--muted);
