@@ -34,7 +34,7 @@
   --tint: #f0f0f7;
   --radius: 22px;
   --radius-lg: 28px;
-  --wrap: 1120px;
+  --wrap: 1240px;
   --gutter: 24px;
 
   /* Soft elevation — the one depth cue this whole site uses instead of
@@ -46,7 +46,17 @@
 }
 
 .sb-page {
-  background: var(--bg);
+  /* Soft colour wash pinned to the viewport corners, so wide screens
+     don't show flat dead space either side of the centred --wrap
+     column. Purely decorative: low-opacity tints, large blur radius,
+     scales with viewport (%) so it stays responsive at any width. */
+  background:
+    radial-gradient(38% 46% at 0% 10%, var(--primary-soft) 0%, transparent 70%),
+    radial-gradient(34% 40% at 100% 55%, var(--success-soft) 0%, transparent 70%),
+    radial-gradient(30% 36% at 4% 98%, var(--streak-soft) 0%, transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  background-color: var(--bg);
   color: var(--ink);
   font-family:
     var(--font-nunito),

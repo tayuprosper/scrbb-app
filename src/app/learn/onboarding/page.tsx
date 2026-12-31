@@ -181,7 +181,7 @@ export default function OnboardingPage() {
               className="lp-onboard-track__walker"
               style={{ left: `${(step / QUESTION_STEPS) * 100}%` }}
             >
-              <Mascot size={40} />
+              <Mascot size={44} pose="walk" bounce={false} />
             </div>
             <div className="lp-progress">
               <div className="lp-progress__fill" style={{ width: `${(step / QUESTION_STEPS) * 100}%`, background: "var(--primary)" }} />
@@ -192,7 +192,7 @@ export default function OnboardingPage() {
 
       {step === 0 && (
         <div style={{ textAlign: "center", paddingTop: 20 }}>
-          <Mascot size={120} mood="happy" />
+          <Mascot size={130} pose="idle" />
           <h1 style={{ fontSize: 28, fontWeight: 800, color: "var(--ink)", marginTop: 20 }}>
             {name ? `Welcome, ${name}!` : "Welcome to Scrbb!"}
           </h1>
@@ -332,8 +332,8 @@ function OptionCard<T extends string | number>({
 function PlanReady({ name, plan, daily }: { name: string; plan: Plan | null; daily: number | null }) {
   if (!plan) {
     return (
-      <div style={{ textAlign: "center", paddingTop: 60 }}>
-        <div className="lp-spinner" style={{ margin: "0 auto" }} />
+      <div style={{ textAlign: "center", paddingTop: 40 }}>
+        <Mascot size={110} pose="thinking" />
         <p style={{ color: "var(--muted)", marginTop: 16 }}>Building your plan...</p>
       </div>
     );
@@ -342,7 +342,7 @@ function PlanReady({ name, plan, daily }: { name: string; plan: Plan | null; dai
   return (
     <div>
       <div style={{ textAlign: "center", marginTop: 16 }}>
-        <Mascot size={96} mood="happy" />
+        <Mascot size={110} pose="happy" />
         <div style={{ marginTop: 14 }}>
           <span className="lp-speech">Nice! Let&apos;s go.</span>
         </div>

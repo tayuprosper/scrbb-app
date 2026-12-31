@@ -34,7 +34,7 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="lp-auth">
+    <div className="sb-page lp-auth">
       <div className="lp-auth__card" style={{ textAlign: done ? "center" : "left" }}>
         <div className="lp-auth__logo" style={done ? { margin: "0 auto 18px" } : undefined}>
           S

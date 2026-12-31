@@ -19,7 +19,7 @@ function friendlyError(message: string) {
 
 export default function SignupPage() {
   return (
-    <Suspense fallback={<div className="lp-auth" />}>
+    <Suspense fallback={<div className="sb-page lp-auth" />}>
       <SignupForm />
     </Suspense>
   );
@@ -80,7 +80,7 @@ function SignupForm() {
 
   if (checkEmail) {
     return (
-      <div className="lp-auth">
+      <div className="sb-page lp-auth">
         <div className="lp-auth__card" style={{ textAlign: "center" }}>
           <div className="lp-auth__logo" style={{ margin: "0 auto 18px" }}>
             S
@@ -98,7 +98,7 @@ function SignupForm() {
   }
 
   return (
-    <div className="lp-auth">
+    <div className="sb-page lp-auth">
       <div className="lp-auth__card">
         <div className="lp-auth__logo">S</div>
         <h1 style={{ fontSize: 24, fontWeight: 800, color: "var(--ink)" }}>Create your account</h1>

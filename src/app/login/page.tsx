@@ -16,7 +16,7 @@ function friendlyError(message: string) {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="lp-auth" />}>
+    <Suspense fallback={<div className="sb-page lp-auth" />}>
       <LoginForm />
     </Suspense>
   );
@@ -51,7 +51,7 @@ function LoginForm() {
   }
 
   return (
-    <div className="lp-auth">
+    <div className="sb-page lp-auth">
       <div className="lp-auth__card">
         <div className="lp-auth__logo">S</div>
         <h1 style={{ fontSize: 24, fontWeight: 800, color: "var(--ink)" }}>Welcome back</h1>

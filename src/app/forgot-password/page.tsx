@@ -28,7 +28,7 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="lp-auth">
+    <div className="sb-page lp-auth">
       <div className="lp-auth__card" style={{ textAlign: sent ? "center" : "left" }}>
         <div className="lp-auth__logo" style={sent ? { margin: "0 auto 18px" } : undefined}>
           S
