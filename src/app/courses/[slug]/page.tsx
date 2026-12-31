@@ -5,6 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import ModuleCover from "@/components/ModuleCover";
 import { COURSES, LIVE_COURSES, SITE_URL, getCourse } from "@/lib/courseSeo";
 import { DOWNLOAD } from "@/lib/site";
+import { findModuleBySlug } from "@/lib/modules";
 import { CourseCard, PlanTag, Shell } from "../CoursesShell";
 import s from "../courses.module.css";
 
@@ -14,6 +15,10 @@ type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return COURSES.map((c) => ({ slug: c.slug }));
 }
+
+// Re-check the live module lookup hourly so a course published in the admin
+// CMS gets its "start learning" CTA without waiting for the next deploy.
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCourse((await params).slug);
@@ -34,6 +39,7 @@ export default async function CoursePage({ params }: Props) {
   const c = getCourse((await params).slug);
   if (!c) notFound();
 
+  const liveModule = c.comingSoon ? null : await findModuleBySlug(c.slug);
   const count = c.lessons?.length;
   // The next three in the list, so every course gets linked from other pages
   const at = LIVE_COURSES.findIndex((o) => o.slug === c.slug);
@@ -109,7 +115,21 @@ export default async function CoursePage({ params }: Props) {
                 </p>
               ))}
 
-              {!c.comingSoon && (
+              {!c.comingSoon && liveModule && (
+                <div className={s.ctaRow}>
+                  <Link href={`/learn/module/${liveModule.id}`} className={s.button}>
+                    {c.plan === "free" ? "Start learning free" : "Start free, try 3 lessons"}
+                  </Link>
+                  <p className={s.note}>
+                    Right in your browser, no download needed.{" "}
+                    <a href={DOWNLOAD.apkUrl} download>
+                      Prefer the app?
+                    </a>
+                  </p>
+                </div>
+              )}
+
+              {!c.comingSoon && !liveModule && (
                 <div className={s.ctaRow}>
                   <a href={DOWNLOAD.apkUrl} download className={s.button}>
                     {c.plan === "free" ? "Download the app, learn free" : "Download, try 3 lessons free"}

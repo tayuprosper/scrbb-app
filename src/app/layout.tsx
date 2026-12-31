@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "@/styles/landing.css";
+import "@/styles/learn.css";
 
 // The app's font, shipped with the site (no request to Google, works offline in dev)
 const nunito = localFont({

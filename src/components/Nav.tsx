@@ -1,5 +1,5 @@
-import { IoLogoAndroid } from "react-icons/io5";
-import { DOWNLOAD } from "@/lib/site";
+import Link from "next/link";
+import AuthNavCta from "./AuthNavCta";
 import Logo from "./Logo";
 
 const LINKS = [
@@ -20,11 +20,9 @@ export default function Nav() {
               {l.label}
             </a>
           ))}
+          <Link href="/login">Log in</Link>
         </nav>
-        <a className="sb-nav__cta" href={DOWNLOAD.apkUrl} download>
-          <IoLogoAndroid aria-hidden="true" />
-          Download
-        </a>
+        <AuthNavCta />
       </div>
     </header>
   );

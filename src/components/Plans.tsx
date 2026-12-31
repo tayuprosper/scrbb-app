@@ -1,5 +1,4 @@
 import { IoCheckmark, IoRibbon, IoSparkles } from "react-icons/io5";
-import { DOWNLOAD } from "@/lib/site";
 import GameButton from "./GameButton";
 
 const FREE = [
@@ -45,8 +44,8 @@ export default function Plans() {
                 </li>
               ))}
             </ul>
-            <GameButton href={DOWNLOAD.apkUrl} download variant="outline" block>
-              Download free
+            <GameButton href="/signup" variant="outline" block>
+              Start learning free
             </GameButton>
           </article>
 
@@ -68,10 +67,10 @@ export default function Plans() {
                 </li>
               ))}
             </ul>
-            <GameButton href={DOWNLOAD.apkUrl} download block>
-              Get the app, then upgrade
+            <GameButton href="/signup?next=/learn/plans" block>
+              Sign up, then upgrade
             </GameButton>
-            <p className="sb-plan__fine">See current prices on the Plans screen in the app.</p>
+            <p className="sb-plan__fine">See current prices on the Scrbb Pro page.</p>
           </article>
         </div>
       </div>

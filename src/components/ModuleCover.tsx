@@ -1,36 +1,8 @@
-import { createElement } from "react";
-import type { IconType } from "react-icons";
-import {
-  IoBook,
-  IoBriefcase,
-  IoCalculator,
-  IoColorWand,
-  IoGlobe,
-  IoLockClosed,
-  IoSchool,
-  IoShieldCheckmark,
-  IoSparkles,
-} from "react-icons/io5";
-import type { CoverIconName } from "@/lib/courseSeo";
-
-const ICONS: Record<CoverIconName, IconType> = {
-  calculator: IoCalculator,
-  sparkles: IoSparkles,
-  "shield-checkmark": IoShieldCheckmark,
-  "lock-closed": IoLockClosed,
-  school: IoSchool,
-  briefcase: IoBriefcase,
-  globe: IoGlobe,
-  "color-wand": IoColorWand,
-};
-
-export function CoverIcon({ name, size, color }: { name: CoverIconName; size: number; color?: string }) {
-  return createElement(ICONS[name] ?? IoBook, { size, color, "aria-hidden": true });
-}
+import { CoverIcon } from "@/lib/icon-map";
 
 type Props = {
   color: string;
-  icon: CoverIconName;
+  icon: string | null | undefined;
   height?: number;
   radius?: number;
 };
