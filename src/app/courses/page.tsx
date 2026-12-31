@@ -3,6 +3,7 @@ import JsonLd from "../../components/JsonLd";
 import { COURSES, LIVE_COURSES, SITE_URL } from "../../lib/courseSeo";
 import { Shell } from "./CoursesShell";
 import CoursesExplorer from "./CoursesExplorer";
+import CoursesHeroVisual from "./CoursesHeroVisual";
 import s from "./courses.module.css";
 
 export const metadata: Metadata = {
@@ -37,12 +38,17 @@ export default function CoursesPage() {
       <JsonLd data={list} />
       <section className={s.hero}>
         <div className={s.wrap}>
-          <p className={s.eyebrow}>Courses</p>
-          <h1 className={s.h1}>Learn practical skills in Cameroon, on your phone.</h1>
-          <p className={s.lead}>
-            Short lessons with a quiz after each one, written for life and work in Cameroon. Free courses are free
-            in full, and every Pro course lets you try the first 3 lessons for free.
-          </p>
+          <div className={s.heroTop}>
+            <div>
+              <p className={s.eyebrow}>Courses</p>
+              <h1 className={s.h1}>Learn practical skills in Cameroon, on your phone.</h1>
+              <p className={s.lead}>
+                Short lessons with a quiz after each one, written for life and work in Cameroon. Free courses are
+                free in full, and every Pro course lets you try the first 3 lessons for free.
+              </p>
+            </div>
+            <CoursesHeroVisual courses={COURSES} />
+          </div>
           <CoursesExplorer courses={COURSES} />
         </div>
       </section>

@@ -46,6 +46,62 @@
   }
 }
 
+.heroTop {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .heroTop {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 56px;
+  }
+}
+
+.heroVisual {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .heroVisual {
+    display: block;
+    padding: 28px;
+    border-radius: 28px;
+    background: var(--card);
+    box-shadow: var(--shadow-lg);
+  }
+}
+.heroVisualSwatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.heroVisualSwatch {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+.heroVisualStats {
+  display: flex;
+  gap: 24px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.heroVisualValue {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.heroVisualLabel {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .eyebrow {
   margin: 0;
   font-size: 15px;
