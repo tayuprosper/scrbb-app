@@ -283,17 +283,17 @@ html:has(.sb-page) {
 /* ---------- Hero ---------- */
 
 .sb-hero {
-  padding: 88px 0 110px;
+  padding: 72px 0 96px;
   position: relative;
   overflow: hidden;
 }
 
 .sb-hero__glow {
   position: absolute;
-  inset: -20% -10% auto -10%;
-  height: 560px;
-  background: radial-gradient(60% 60% at 30% 20%, var(--primary-soft) 0%, transparent 70%),
-    radial-gradient(45% 55% at 85% 10%, var(--success-soft) 0%, transparent 70%);
+  inset: -30% -15% -10% -15%;
+  background: radial-gradient(50% 65% at 15% 30%, var(--primary-soft) 0%, transparent 70%),
+    radial-gradient(45% 60% at 90% 15%, var(--success-soft) 0%, transparent 70%),
+    radial-gradient(40% 50% at 95% 85%, var(--streak-soft) 0%, transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -302,31 +302,30 @@ html:has(.sb-page) {
   position: relative;
   z-index: 1;
   display: grid;
-  justify-items: center;
-  text-align: center;
-  gap: 8px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 56px;
+  align-items: center;
 }
 
 .sb-hero__title {
   font-weight: 800;
-  font-size: clamp(2.6rem, 6vw, 4.6rem);
-  line-height: 1.04;
+  font-size: clamp(2.6rem, 5vw, 3.9rem);
+  line-height: 1.05;
   letter-spacing: -0.03em;
-  max-width: 16ch;
+  max-width: 14ch;
 }
 
 .sb-hero__lead {
   margin-top: 24px;
-  font-size: 20px;
+  font-size: 19px;
   color: var(--muted);
-  max-width: 36em;
+  max-width: 34em;
 }
 
 .sb-hero__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
   gap: 20px;
   margin-top: 36px;
 }
@@ -342,7 +341,6 @@ html:has(.sb-page) {
   position: relative;
   display: flex;
   justify-content: center;
-  margin-top: 64px;
   width: 100%;
 }
 
@@ -1565,6 +1563,26 @@ html:has(.sb-page) {
 
   .sb-hero {
     padding: 56px 0 72px;
+  }
+
+  .sb-hero__inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    text-align: center;
+  }
+
+  .sb-hero__title {
+    max-width: none;
+    margin: 0 auto;
+  }
+
+  .sb-hero__lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .sb-hero__actions {
+    justify-content: center;
   }
 
   .sb-here,
