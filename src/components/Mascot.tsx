@@ -27,7 +27,7 @@ export default function Mascot({
       width={size}
       height={height}
       className={bounce ? "sb-mascot sb-mascot--bounce" : "sb-mascot"}
-      style={{ display: "block" }}
+      style={{ display: "block", margin: "0 auto" }}
     />
   );
 }

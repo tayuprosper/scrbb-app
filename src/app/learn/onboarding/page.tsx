@@ -166,7 +166,7 @@ export default function OnboardingPage() {
   const buttonLabel = step === 0 ? "Let's go" : step === 3 && interests.length > 1 ? `Continue with ${interests.length}` : "Continue";
 
   return (
-    <div style={{ maxWidth: 520, margin: "0 auto" }}>
+    <div className="lp-narrow">
       {step >= 1 && step <= QUESTION_STEPS && (
         <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 20 }}>
           <button onClick={() => setStep(step - 1)} className="lp-icon-btn" style={{ fontSize: 20 }} aria-label="Back">
