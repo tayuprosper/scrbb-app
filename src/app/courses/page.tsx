@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import JsonLd from "../../components/JsonLd";
 import { COURSES, LIVE_COURSES, SITE_URL } from "../../lib/courseSeo";
-import { CourseCard, Shell } from "./CoursesShell";
+import { Shell } from "./CoursesShell";
+import CoursesExplorer from "./CoursesExplorer";
 import s from "./courses.module.css";
 
 export const metadata: Metadata = {
@@ -42,11 +43,7 @@ export default function CoursesPage() {
             Short lessons with a quiz after each one, written for life and work in Cameroon. Free courses are free
             in full, and every Pro course lets you try the first 3 lessons for free.
           </p>
-          <ul className={s.grid}>
-            {COURSES.map((c) => (
-              <CourseCard key={c.slug} c={c} headingLevel={2} />
-            ))}
-          </ul>
+          <CoursesExplorer courses={COURSES} />
         </div>
       </section>
     </Shell>
