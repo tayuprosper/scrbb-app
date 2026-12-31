@@ -132,7 +132,7 @@ export default function ModuleDetailPage({ params }: { params: Promise<{ id: str
   }
 
   return (
-    <div>
+    <div className="lp-narrow">
       <Link href="/learn" style={{ color: "var(--muted)", fontSize: 14, fontWeight: 800, textDecoration: "none" }}>
         ← Back
       </Link>

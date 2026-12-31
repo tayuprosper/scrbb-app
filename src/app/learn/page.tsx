@@ -170,23 +170,16 @@ export default function DashboardPage() {
         </div>
       )}
 
-      {essentials.map((m) => (
-        <Link key={m.id} href={`/learn/module/${m.id}`} className="lp-essential" style={{ marginTop: 14 }}>
-          <div className="lp-essential__icon" style={{ background: m.cover_color ?? "var(--success)" }}>
-            <CoverIcon name={m.cover_icon ?? "shield-checkmark"} size={22} color="#fff" />
+      {essentials.length > 0 && (
+        <>
+          <p className="lp-section-title">Everyone should take this</p>
+          <div className="lp-grid">
+            {essentials.map((m) => (
+              <ModuleCard key={m.id} m={m} done={done} badge="Recommended" />
+            ))}
           </div>
-          <div style={{ flex: 1 }}>
-            <p style={{ color: "var(--success-dark)", fontWeight: 800, fontSize: 13 }}>
-              Everyone should take this{!m.is_paid ? " · Free" : ""}
-            </p>
-            <p style={{ color: "var(--ink)", fontWeight: 800 }}>{m.title}</p>
-            <p style={{ color: "var(--muted)", fontSize: 13 }}>
-              {m.done > 0 ? `${m.done} of ${m.total} lessons done` : `${m.total} short lessons`}
-            </p>
-          </div>
-          <span style={{ color: "var(--success-dark)" }}>›</span>
-        </Link>
-      ))}
+        </>
+      )}
 
       {!sub && (
         <div className="lp-card" style={{ marginTop: 16, display: "flex", alignItems: "center", gap: 14 }}>
@@ -213,18 +206,22 @@ export default function DashboardPage() {
               </p>
             </div>
           </div>
-          {list.map((m) => (
-            <ModuleCard key={m.id} m={m} done={done} />
-          ))}
+          <div className="lp-grid">
+            {list.map((m) => (
+              <ModuleCard key={m.id} m={m} done={done} />
+            ))}
+          </div>
         </div>
       ))}
 
       {fallback.length > 0 && (
         <>
           <p className="lp-section-title">More to learn</p>
-          {fallback.map((m) => (
-            <ModuleCard key={m.id} m={m} done={done} />
-          ))}
+          <div className="lp-grid">
+            {fallback.map((m) => (
+              <ModuleCard key={m.id} m={m} done={done} />
+            ))}
+          </div>
         </>
       )}
 
@@ -247,40 +244,39 @@ export default function DashboardPage() {
   );
 }
 
-function ModuleCard({ m, done }: { m: ModStat; done: Set<string> }) {
+function ModuleCard({ m, done, badge }: { m: ModStat; done: Set<string>; badge?: string }) {
   const finished = m.done >= m.total;
   const started = m.done > 0;
-  const nextLesson = m.lessons.find((l) => !done.has(l.id));
   const pct = Math.round((m.done / m.total) * 100);
   const label = finished ? "Review" : started ? "Continue" : "Start";
 
   return (
-    <div className="lp-card" style={{ marginBottom: 14 }}>
-      <div style={{ display: "flex", gap: 14 }}>
-        <div style={{ width: 84, flexShrink: 0 }}>
-          <ModuleCover color={m.cover_color ?? "var(--primary)"} icon={m.cover_icon} height={84} radius={16} />
-        </div>
-        <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <p style={{ fontSize: 18, fontWeight: 800, color: "var(--ink)", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-              {m.title}
-            </p>
-            {m.is_paid && <span className="lp-tag lp-tag--pro">Pro</span>}
-          </div>
-          <p style={{ fontSize: 13, color: "var(--muted)", marginTop: 4 }}>
-            {m.done} of {m.total} lessons · {pct}%
-          </p>
-        </div>
+    <Link href={`/learn/module/${m.id}`} className="lp-course-card">
+      <div className="lp-course-card__cover">
+        <ModuleCover color={m.cover_color ?? "var(--primary)"} icon={m.cover_icon} height={120} radius={0} />
+        {badge && (
+          <span className="lp-course-card__badge lp-tag lp-tag--free">{badge}</span>
+        )}
+        {m.is_paid && (
+          <span
+            className="lp-tag lp-tag--pro"
+            style={{ position: "absolute", top: 10, right: 10, boxShadow: "var(--shadow-sm)" }}
+          >
+            Pro
+          </span>
+        )}
       </div>
-      <RoadRow lessons={m.lessons} done={done} currentId={nextLesson?.id} />
-      <Link
-        href={`/learn/module/${m.id}`}
-        className={`lp-btn ${finished ? "lp-btn--success" : ""}`}
-        style={{ marginTop: 16 }}
-      >
-        {label}
-      </Link>
-    </div>
+      <div className="lp-course-card__body">
+        <p className="lp-course-card__title">{m.title}</p>
+        <div className="lp-progress">
+          <div className="lp-progress__fill" style={{ width: `${pct}%` }} />
+        </div>
+        <p className="lp-course-card__meta">
+          {m.done} of {m.total} lessons · {pct}%
+        </p>
+        <div className={`lp-btn ${finished ? "lp-btn--success" : ""} lp-course-card__cta`}>{label}</div>
+      </div>
+    </Link>
   );
 }
 

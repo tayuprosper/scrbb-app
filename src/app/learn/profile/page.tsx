@@ -125,7 +125,7 @@ export default function ProfilePage() {
   const joined = new Date(user.created_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 
   return (
-    <div>
+    <div className="lp-narrow">
       <div className="lp-profile-header">
         <div className="lp-avatar-big" style={{ cursor: "pointer" }} onClick={() => fileRef.current?.click()}>
           {avatarUrl ? (

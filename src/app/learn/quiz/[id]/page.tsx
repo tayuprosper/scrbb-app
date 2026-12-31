@@ -205,7 +205,7 @@ function QuizForm({ params }: { params: Promise<{ id: string }> }) {
   const answeredCount = current + (picked !== null ? 1 : 0);
 
   return (
-    <div>
+    <div className="lp-narrow">
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
         <div className="lp-progress" style={{ flex: 1 }}>
           <div className="lp-progress__fill" style={{ width: `${Math.round((answeredCount / questions.length) * 100)}%` }} />

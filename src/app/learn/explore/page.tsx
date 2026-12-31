@@ -100,28 +100,40 @@ export default function ExplorePage() {
           <p>Nothing found for &quot;{query}&quot;</p>
         </div>
       ) : (
-        <div style={{ marginTop: 20, display: "flex", flexDirection: "column", gap: 12 }}>
+        <div className="lp-grid" style={{ marginTop: 24 }}>
           {results.map((r) => (
-            <Link key={r.mod.id} href={`/learn/module/${r.mod.id}`} className="lp-card" style={{ textDecoration: "none", color: "inherit" }}>
-              <ModuleCover color={r.mod.cover_color ?? "var(--primary)"} icon={r.mod.cover_icon} height={120} />
-              <div style={{ marginTop: 14, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                <p style={{ fontSize: 18, fontWeight: 800, color: "var(--ink)" }}>{r.mod.title}</p>
-                {r.mod.is_paid && <span className="lp-tag lp-tag--pro">Pro</span>}
+            <Link key={r.mod.id} href={`/learn/module/${r.mod.id}`} className="lp-course-card">
+              <div className="lp-course-card__cover">
+                <ModuleCover color={r.mod.cover_color ?? "var(--primary)"} icon={r.mod.cover_icon} height={120} radius={0} />
+                {r.mod.is_paid && (
+                  <span className="lp-course-card__badge lp-tag lp-tag--pro" style={{ left: "auto", right: 10 }}>
+                    Pro
+                  </span>
+                )}
               </div>
-              {r.mod.description && <p style={{ fontSize: 13, color: "var(--muted)", marginTop: 4 }}>{r.mod.description}</p>}
-              <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
-                {r.mod.level && <span className="lp-tag" style={{ textTransform: "capitalize" }}>{r.mod.level}</span>}
-                <span className="lp-tag">{r.count} lessons</span>
-              </div>
-              {r.lessonHits.length > 0 && (
-                <div style={{ marginTop: 12, borderTop: "1px solid var(--line)", paddingTop: 10 }}>
-                  {r.lessonHits.slice(0, 3).map((l) => (
-                    <p key={l.id} style={{ fontSize: 13, color: "var(--ink)", marginBottom: 4 }}>
-                      Lesson {l.position}: {l.title}
-                    </p>
-                  ))}
+              <div className="lp-course-card__body">
+                <p className="lp-course-card__title">{r.mod.title}</p>
+                {r.mod.description && (
+                  <p style={{ fontSize: 13, color: "var(--muted)", margin: 0 }}>{r.mod.description}</p>
+                )}
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  {r.mod.level && (
+                    <span className="lp-tag" style={{ textTransform: "capitalize" }}>
+                      {r.mod.level}
+                    </span>
+                  )}
+                  <span className="lp-tag">{r.count} lessons</span>
                 </div>
-              )}
+                {r.lessonHits.length > 0 && (
+                  <div style={{ borderTop: "1px solid var(--line)", paddingTop: 8 }}>
+                    {r.lessonHits.slice(0, 3).map((l) => (
+                      <p key={l.id} style={{ fontSize: 13, color: "var(--ink)", margin: "0 0 4px" }}>
+                        Lesson {l.position}: {l.title}
+                      </p>
+                    ))}
+                  </div>
+                )}
+              </div>
             </Link>
           ))}
         </div>
