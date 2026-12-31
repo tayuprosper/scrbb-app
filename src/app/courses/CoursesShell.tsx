@@ -1,21 +1,21 @@
 // Pieces shared by /courses and /courses/<slug>
 import Link from "next/link";
 import type { ReactNode } from "react";
-import Download from "@/components/Download";
+import FinalCta from "@/components/FinalCta";
 import Footer from "@/components/Footer";
 import ModuleCover from "@/components/ModuleCover";
 import Nav from "@/components/Nav";
 import type { Course } from "@/lib/courseSeo";
 import s from "./courses.module.css";
 
-// Same menu, font, download section and footer as the homepage
+// Same menu, font, closing CTA and footer as the homepage
 export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="sb-page">
       <Nav />
       <main>
         <div className={s.page}>{children}</div>
-        <Download />
+        <FinalCta />
       </main>
       <Footer />
     </div>

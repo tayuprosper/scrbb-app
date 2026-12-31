@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import GoogleButton from "@/components/learn/GoogleButton";
 
 function friendlyError(message: string) {
   const m = message.toLowerCase();
@@ -92,6 +93,9 @@ function LoginForm() {
             {busy ? "Please wait..." : "Log in"}
           </button>
         </form>
+
+        <div className="lp-divider">or</div>
+        <GoogleButton next={next} />
 
         <p className="lp-hint">
           <Link href="/forgot-password" style={{ color: "var(--primary)", fontWeight: 800 }}>

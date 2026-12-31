@@ -1,24 +1,10 @@
-/* Styles for /courses and /courses/<slug> only. They don't affect the rest of the site. */
+/* Styles for /courses and /courses/<slug> only. Tokens come from the
+   global :root block in landing.css — nothing redefined here. */
 
 .page {
-  --bg: #f7f7fb;
-  --card: #ffffff;
-  --ink: #1b1b2f;
-  --muted: #6b6b80;
-  --line: #e6e6f0;
-  --tint: #efeff7;
-  --primary: #5b4bff;
-  --primary-dark: #3f31d6;
-  --primary-soft: #eceaff;
-  --success: #22c55e;
-  --success-dark: #15964a;
-  --success-soft: #dcfce7;
-  --streak: #e46f10;
-  --streak-soft: #ffebd9;
-
   background: var(--bg);
   color: var(--ink);
-  font-family: inherit; /* uses your site's font */
+  font-family: inherit;
   font-size: 17px;
   line-height: 1.6;
 }
@@ -62,23 +48,21 @@
 .eyebrow {
   margin: 0;
   font-size: 15px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-weight: 700;
   color: var(--primary);
 }
 .h1 {
   margin: 8px 0 0;
   max-width: 18ch;
   font-size: 2.3rem;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
 .h2 {
   margin: 0;
   font-size: 2rem;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
@@ -153,15 +137,11 @@
 .tag,
 .chip {
   display: inline-block;
-  border-radius: 8px;
-  padding: 2px 10px;
+  border-radius: 100px;
+  padding: 3px 12px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.6;
-}
-.tag {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 .free {
   background: var(--success-soft);
@@ -169,12 +149,12 @@
 }
 .pro {
   background: var(--streak-soft);
-  color: var(--streak);
+  color: var(--streak-dark);
 }
 .chip {
   background: var(--card);
   color: var(--muted);
-  box-shadow: inset 0 0 0 1px var(--line);
+  box-shadow: var(--shadow-xs);
 }
 
 /* Button */
@@ -187,22 +167,22 @@
 }
 .button {
   display: inline-block;
-  border-radius: 16px;
-  border-bottom: 5px solid var(--primary-dark);
+  border-radius: 980px;
   background: var(--primary);
   color: #fff;
-  padding: 14px 26px;
-  font-weight: 900;
+  padding: 15px 28px;
+  font-weight: 700;
   font-size: 1.05rem;
   text-decoration: none;
-  transition: transform 0.1s;
+  transition:
+    transform 0.15s cubic-bezier(0.2, 0.8, 0.3, 1),
+    filter 0.15s ease;
 }
 .button:hover {
-  transform: translateY(-2px);
+  filter: brightness(1.07);
 }
 .button:active {
-  transform: translateY(3px);
-  border-bottom-width: 2px;
+  transform: scale(0.97);
 }
 .note {
   margin: 0;
@@ -213,10 +193,9 @@
 
 /* Cards */
 .card {
-  border: 1px solid var(--line);
-  border-bottom-width: 5px;
-  border-radius: 22px;
+  border-radius: var(--radius-lg);
   background: var(--card);
+  box-shadow: var(--shadow-sm);
 }
 
 /* Lessons + sidebar */
@@ -243,7 +222,7 @@
   align-items: center;
   gap: 16px;
   padding: 14px 18px;
-  font-weight: 800;
+  font-weight: 700;
 }
 .num {
   display: grid;
@@ -253,7 +232,7 @@
   height: 36px;
   border-radius: 50%;
   color: #fff;
-  font-weight: 900;
+  font-weight: 800;
   font-size: 15px;
 }
 .push {
@@ -270,7 +249,7 @@
 .boxTitle {
   margin: 0;
   font-size: 1.25rem;
-  font-weight: 900;
+  font-weight: 800;
 }
 .ticks {
   display: grid;
@@ -321,20 +300,19 @@
 }
 .faq {
   display: grid;
-  gap: 12px;
-  margin-top: 32px;
+  margin-top: 24px;
 }
 .faq details {
-  border: 1px solid var(--line);
-  border-bottom-width: 4px;
-  border-radius: 18px;
-  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.faq details:first-child {
+  border-top: 1px solid var(--line);
 }
 .faq summary {
   cursor: pointer;
   list-style: none;
-  padding: 18px 20px;
-  font-weight: 800;
+  padding: 22px 4px;
+  font-weight: 700;
 }
 .faq summary::-webkit-details-marker {
   display: none;
@@ -343,14 +321,14 @@
   content: "+";
   float: right;
   color: var(--muted);
-  font-weight: 900;
+  font-weight: 800;
 }
 .faq details[open] summary::after {
   content: "–";
 }
 .faq p {
   margin: 0;
-  padding: 0 20px 20px;
+  padding: 0 4px 22px;
   color: var(--muted);
 }
 
@@ -363,7 +341,7 @@
   gap: 16px;
 }
 .link {
-  font-weight: 800;
+  font-weight: 700;
   color: var(--primary);
   text-decoration: none;
 }
@@ -394,10 +372,13 @@
   padding: 10px;
   color: var(--ink);
   text-decoration: none;
-  transition: transform 0.1s;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .courseCard:hover {
-  transform: translateY(-2px);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
 }
 .cardBody {
   display: flex;
@@ -408,7 +389,7 @@
 .cardTitle {
   margin: 8px 0 0;
   font-size: 1.2rem;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.2;
 }
 .cardBlurb {
@@ -419,6 +400,6 @@
 .cardMore {
   margin-top: auto;
   padding-top: 14px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--primary);
 }

@@ -19,14 +19,14 @@ const nunito = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.scrbb-app.site"),
   title: {
-    default: "Scrbb: Learning App for Practical Skills in Cameroon",
+    default: "Scrbb: Learn Practical Skills in Cameroon, Online",
     template: "%s · Scrbb",
   },
   description:
-    "Learn accounting, AI for business, cyber security and online safety in short lessons made for Cameroon. Free courses. Download the Scrbb app for Android.",
+    "Learn accounting, AI for business, cyber security and online safety in short lessons made for Cameroon. Free courses, right in your browser.",
   openGraph: {
-    title: "Scrbb: Learning App for Practical Skills in Cameroon",
-    description: "Learn skills that pay, five minutes at a time. Download the Scrbb app for Android.",
+    title: "Scrbb: Learn Practical Skills in Cameroon, Online",
+    description: "Learn skills that pay, five minutes at a time. No download needed.",
     siteName: "Scrbb",
     type: "website",
   },

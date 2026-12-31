@@ -1,7 +1,6 @@
-/* The logged-in "learn" app. Reuses the same --bg/--primary/etc. tokens as
-   landing.css (defined under .sb-page), so every learn page is also wrapped
-   in class="sb-page lp-app". Classes here are prefixed lp- to avoid clashing
-   with the marketing site's sb- classes. */
+/* The logged-in "learn" app, plus the auth pages (login/signup/etc). Same
+   tokens as landing.css (now on :root), same Apple-style soft-elevation
+   principle: flat surfaces, soft shadows instead of borders, pill buttons. */
 
 .lp-app {
   min-height: 100vh;
@@ -15,8 +14,10 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--card);
-  border-bottom: 1px solid var(--line);
+  background: rgba(247, 247, 251, 0.72);
+  backdrop-filter: saturate(1.6) blur(20px);
+  -webkit-backdrop-filter: saturate(1.6) blur(20px);
+  border-bottom: 1px solid rgba(27, 27, 47, 0.06);
 }
 .lp-nav__inner {
   max-width: var(--wrap);
@@ -29,15 +30,16 @@
 .lp-nav__links {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
   flex: 1;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 14px;
 }
 .lp-nav__links a {
   color: var(--muted);
   text-decoration: none;
   padding: 6px 2px;
+  transition: color 0.15s ease;
 }
 .lp-nav__links a.is-active {
   color: var(--primary);
@@ -45,7 +47,7 @@
 .lp-nav__logout {
   background: none;
   border: none;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 14px;
   color: var(--muted);
   cursor: pointer;
@@ -60,7 +62,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 900;
+  font-weight: 700;
   overflow: hidden;
 }
 .lp-nav__avatar img {
@@ -74,7 +76,7 @@
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
-  padding: 24px var(--gutter) 80px;
+  padding: 32px var(--gutter) 80px;
 }
 
 /* ---------- Buttons ---------- */
@@ -86,24 +88,27 @@
   gap: 8px;
   width: 100%;
   border: none;
-  border-radius: 16px;
-  padding: 15px 20px;
+  border-radius: 980px;
+  padding: 15px 22px;
   font-family: inherit;
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 700;
   color: #fff;
   background: var(--primary);
-  box-shadow: 0 4px 0 var(--primary-dark);
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.08s ease;
+  transition:
+    transform 0.15s cubic-bezier(0.2, 0.8, 0.3, 1),
+    filter 0.15s ease;
+}
+.lp-btn:hover {
+  filter: brightness(1.07);
 }
 .lp-btn:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--primary-dark);
+  transform: scale(0.98);
 }
 .lp-btn:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 .lp-btn--auto {
@@ -111,41 +116,41 @@
 }
 .lp-btn--success {
   background: var(--success);
-  box-shadow: 0 4px 0 var(--success-dark);
 }
 .lp-btn--streak {
   background: var(--streak);
-  box-shadow: 0 4px 0 var(--streak-dark);
 }
 .lp-btn--ghost {
   background: var(--card);
   color: var(--ink);
-  box-shadow: 0 4px 0 var(--line);
-  border: 1px solid var(--line);
+  box-shadow: var(--shadow-xs);
 }
 .lp-btn--danger {
   background: var(--card);
   color: #d64545;
-  box-shadow: 0 4px 0 var(--line);
-  border: 1px solid var(--line);
+  box-shadow: var(--shadow-xs);
+}
+.lp-btn--text {
+  background: none;
+  color: var(--primary);
+  width: auto;
 }
 
 /* ---------- Cards / primitives ---------- */
 
 .lp-card {
   background: var(--card);
-  border: 1px solid var(--line);
-  border-bottom-width: 4px;
-  border-radius: 20px;
-  padding: 18px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
 }
 
 .lp-hero {
   background: var(--primary);
-  border-radius: 22px;
-  padding: 22px;
+  border-radius: var(--radius-lg);
+  padding: 24px;
   color: #fff;
-  box-shadow: 0 6px 0 var(--primary-dark);
+  box-shadow: var(--shadow-md);
 }
 
 .lp-tag {
@@ -153,10 +158,10 @@
   align-items: center;
   background: var(--primary-soft);
   color: var(--primary);
-  border-radius: 10px;
-  padding: 4px 10px;
+  border-radius: 100px;
+  padding: 4px 12px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
 }
 .lp-tag--pro {
   background: var(--streak-soft);
@@ -168,15 +173,15 @@
 }
 
 .lp-progress {
-  height: 12px;
+  height: 10px;
   background: var(--line);
-  border-radius: 6px;
+  border-radius: 100px;
   overflow: hidden;
 }
 .lp-progress__fill {
   height: 100%;
   background: var(--success);
-  border-radius: 6px;
+  border-radius: 100px;
   transition: width 0.3s ease;
 }
 .lp-progress--brand .lp-progress__fill {
@@ -209,7 +214,7 @@
   }
 }
 
-/* ---------- Forms ---------- */
+/* ---------- Forms / auth ---------- */
 
 .lp-auth {
   flex: 1;
@@ -217,28 +222,28 @@
   align-items: center;
   justify-content: center;
   padding: 40px var(--gutter);
-  background: var(--primary);
+  background: var(--bg);
 }
 .lp-auth__card {
   width: 100%;
   max-width: 420px;
   background: var(--card);
-  border-radius: 28px;
-  padding: 32px 28px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 36px 32px;
 }
 .lp-auth__logo {
-  width: 64px;
-  height: 64px;
-  border-radius: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
   background: var(--primary);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 30px;
-  font-weight: 900;
-  margin-bottom: 18px;
-  transform: rotate(-6deg);
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 20px;
 }
 
 .lp-field {
@@ -247,23 +252,25 @@
 .lp-label {
   display: block;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--muted);
   margin-bottom: 6px;
 }
 .lp-input {
   width: 100%;
-  border: 2px solid var(--line);
+  border: none;
   border-radius: 14px;
   padding: 13px 14px;
   font-size: 16px;
   font-family: inherit;
   color: var(--ink);
   background: var(--bg);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  transition: box-shadow 0.15s ease;
 }
 .lp-input:focus {
   outline: none;
-  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1.5px var(--primary);
   background: #fff;
 }
 .lp-error {
@@ -274,30 +281,54 @@
 .lp-hint {
   color: var(--muted);
   font-size: 13px;
-  margin-top: 10px;
+  margin-top: 14px;
   text-align: center;
+}
+
+.lp-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.lp-divider::before,
+.lp-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.lp-btn--google {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.lp-btn--google:hover {
+  filter: none;
+  box-shadow: inset 0 0 0 1.5px var(--muted);
 }
 
 /* ---------- Dashboard ---------- */
 
 .lp-section-title {
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.02em;
-  text-transform: uppercase;
   color: var(--muted);
-  margin: 28px 0 12px;
+  margin: 32px 0 14px;
 }
 
 .lp-essential {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px;
+  padding: 16px;
   border-radius: 18px;
   background: var(--success-soft);
-  border: 1px solid var(--success);
-  border-bottom-width: 4px;
   text-decoration: none;
   color: inherit;
   margin-bottom: 10px;
@@ -372,7 +403,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .lp-track-header__icon {
   width: 36px;
@@ -389,20 +420,19 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 12px;
-  border-radius: 14px;
+  padding: 10px 16px;
+  border-radius: 100px;
   background: var(--card);
-  border: 1px solid var(--line);
-  border-bottom-width: 3px;
+  box-shadow: var(--shadow-xs);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   white-space: nowrap;
   text-decoration: none;
   color: var(--ink);
 }
 .lp-chip__icon {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 7px;
   display: flex;
   align-items: center;
@@ -423,31 +453,29 @@
   align-items: center;
   gap: 14px;
   background: var(--card);
-  border: 1px solid var(--line);
-  border-bottom-width: 4px;
   border-radius: 18px;
-  padding: 14px;
+  box-shadow: var(--shadow-xs);
+  padding: 16px;
   margin-bottom: 10px;
   text-decoration: none;
   color: inherit;
   cursor: pointer;
+  transition: box-shadow 0.15s ease;
 }
 .lp-lesson-row--current {
-  border-color: var(--primary);
-  border-width: 2px;
+  box-shadow: 0 0 0 2px var(--primary), var(--shadow-sm);
   background: var(--primary-soft);
 }
 .lp-lesson-row--pro {
-  border-color: var(--streak);
-  border-width: 2px;
+  box-shadow: 0 0 0 2px var(--streak), var(--shadow-sm);
   background: var(--streak-soft);
 }
 .lp-lesson-row--locked {
   opacity: 0.55;
 }
 .lp-lesson-row__circle {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -480,8 +508,9 @@
   align-items: center;
   gap: 14px;
   padding: 14px var(--gutter);
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
+  background: rgba(247, 247, 251, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 .lp-lesson-title {
   font-size: 30px;
@@ -494,13 +523,12 @@
 .lp-hook {
   background: var(--primary);
   color: #fff;
-  border-radius: 20px;
-  padding: 20px;
+  border-radius: var(--radius-lg);
+  padding: 22px;
   margin-top: 22px;
   font-size: 18px;
   line-height: 1.5;
   font-weight: 700;
-  box-shadow: 0 5px 0 var(--primary-dark);
 }
 .lp-content-heading {
   font-size: 22px;
@@ -517,9 +545,8 @@
 }
 .lp-example {
   background: var(--amber-soft);
-  border: 2px solid var(--amber-line);
-  border-radius: 20px;
-  padding: 18px;
+  border-radius: var(--radius-lg);
+  padding: 20px;
   margin-top: 26px;
 }
 .lp-example__head {
@@ -527,21 +554,19 @@
   align-items: center;
   gap: 8px;
   color: var(--amber-ink);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 13px;
-  text-transform: uppercase;
 }
 .lp-keypoints {
   background: var(--success-soft);
-  border-radius: 20px;
-  padding: 18px;
+  border-radius: var(--radius-lg);
+  padding: 20px;
   margin-top: 26px;
 }
 .lp-keypoints__title {
   color: var(--success-dark);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 13px;
-  text-transform: uppercase;
 }
 .lp-keypoints__item {
   display: flex;
@@ -551,16 +576,15 @@
 }
 .lp-lesson-image {
   width: 100%;
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   margin-top: 26px;
   display: block;
 }
 .lp-lesson-bottom {
   position: sticky;
   bottom: 0;
-  padding: 14px var(--gutter) 24px;
-  background: var(--bg);
-  border-top: 1px solid var(--line);
+  padding: 16px var(--gutter) 24px;
+  background: linear-gradient(to top, var(--bg) 60%, transparent);
 }
 
 /* ---------- Quiz ---------- */
@@ -568,12 +592,12 @@
 .lp-quiz-card {
   background: var(--primary);
   color: #fff;
-  border-radius: 22px;
-  padding: 20px;
-  box-shadow: 0 6px 0 var(--primary-dark);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
 }
 .lp-quiz-options {
-  margin-top: 18px;
+  margin-top: 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -583,26 +607,26 @@
   align-items: center;
   gap: 12px;
   background: var(--card);
-  border: 2px solid var(--line);
-  border-bottom-width: 4px;
   border-radius: 16px;
-  padding: 14px;
+  box-shadow: var(--shadow-xs);
+  padding: 15px;
   text-align: left;
   cursor: pointer;
   font-family: inherit;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
+  transition: box-shadow 0.15s ease;
 }
 .lp-option:disabled {
   cursor: default;
 }
 .lp-option--correct {
-  border-color: var(--success);
+  box-shadow: 0 0 0 2px var(--success);
   background: var(--success-soft);
 }
 .lp-option--wrong {
-  border-color: #d64545;
+  box-shadow: 0 0 0 2px #d64545;
   background: #fde8e8;
 }
 .lp-option__letter {
@@ -614,7 +638,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
+  font-weight: 700;
   flex-shrink: 0;
 }
 .lp-option--correct .lp-option__letter {
@@ -630,7 +654,7 @@
   gap: 10px;
   background: var(--primary-soft);
   border-radius: 16px;
-  padding: 14px;
+  padding: 16px;
   margin-top: 4px;
   font-size: 14px;
   line-height: 1.5;
@@ -647,7 +671,7 @@
 }
 .lp-score-text {
   font-size: 52px;
-  font-weight: 900;
+  font-weight: 800;
   text-align: center;
   color: var(--ink);
   margin-top: 16px;
@@ -657,11 +681,11 @@
 
 .lp-profile-header {
   background: var(--primary);
-  border-radius: 24px;
-  padding: 28px 20px;
+  border-radius: var(--radius-lg);
+  padding: 32px 20px;
   text-align: center;
   color: #fff;
-  box-shadow: 0 6px 0 var(--primary-dark);
+  box-shadow: var(--shadow-md);
 }
 .lp-avatar-big {
   width: 88px;
@@ -673,11 +697,10 @@
   align-items: center;
   justify-content: center;
   font-size: 32px;
-  font-weight: 900;
+  font-weight: 800;
   margin: 0 auto;
   overflow: hidden;
   position: relative;
-  border: 3px solid rgba(255, 255, 255, 0.6);
 }
 .lp-avatar-big img {
   width: 100%;
@@ -687,15 +710,14 @@
 .lp-stats-row {
   display: flex;
   gap: 10px;
-  margin-top: 16px;
+  margin-top: 18px;
 }
 .lp-stat {
   flex: 1;
   background: var(--card);
-  border: 1px solid var(--line);
-  border-bottom-width: 4px;
   border-radius: 18px;
-  padding: 14px;
+  box-shadow: var(--shadow-xs);
+  padding: 16px;
   text-align: center;
 }
 .lp-stat__value {
@@ -706,9 +728,8 @@
 }
 .lp-list {
   background: var(--card);
-  border: 1px solid var(--line);
-  border-bottom-width: 4px;
   border-radius: 18px;
+  box-shadow: var(--shadow-xs);
   overflow: hidden;
 }
 .lp-list__row {
@@ -716,10 +737,9 @@
   align-items: center;
   gap: 14px;
   padding: 16px;
-  border-bottom: 1px solid var(--line);
 }
-.lp-list__row:last-child {
-  border-bottom: none;
+.lp-list__row:not(:last-child) {
+  border-bottom: 1px solid var(--line);
 }
 
 /* ---------- Pricing / payments ---------- */
@@ -729,16 +749,19 @@
   align-items: center;
   justify-content: space-between;
   background: var(--card);
-  border: 1px solid var(--line);
-  border-bottom-width: 4px;
   border-radius: 18px;
-  padding: 18px;
+  box-shadow: var(--shadow-xs);
+  padding: 20px;
   margin-bottom: 12px;
   width: 100%;
   cursor: pointer;
   font-family: inherit;
   text-align: left;
   color: inherit;
+  transition: box-shadow 0.15s ease;
+}
+.lp-plan-row:hover {
+  box-shadow: var(--shadow-sm);
 }
 .lp-network-row {
   display: flex;
@@ -752,15 +775,15 @@
   gap: 8px;
   padding: 16px;
   border-radius: 16px;
-  border: 2px solid var(--line);
   background: var(--card);
+  box-shadow: var(--shadow-xs);
   cursor: pointer;
   font-family: inherit;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
 }
 .lp-network--active {
-  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary);
   background: var(--primary-soft);
 }
 .lp-network__dot {
@@ -773,7 +796,7 @@
   align-items: center;
   gap: 10px;
   background: var(--card);
-  border: 2px solid var(--line);
+  box-shadow: inset 0 0 0 1.5px var(--line);
   border-radius: 16px;
   padding: 0 16px;
 }
@@ -796,19 +819,19 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px;
+  padding: 16px;
   border-radius: 18px;
-  border: 2px solid var(--line);
-  border-bottom-width: 4px;
   background: var(--card);
+  box-shadow: var(--shadow-xs);
   cursor: pointer;
   width: 100%;
   text-align: left;
   font-family: inherit;
   margin-bottom: 12px;
+  transition: box-shadow 0.15s ease;
 }
 .lp-option-card--selected {
-  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary);
   background: var(--primary-soft);
 }
 .lp-option-card__icon {
@@ -830,7 +853,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  border: 2px solid var(--line);
+  box-shadow: inset 0 0 0 2px var(--line);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -846,7 +869,7 @@
   width: 26px;
   height: 26px;
   border-radius: 8px;
-  border: 2px solid var(--line);
+  box-shadow: inset 0 0 0 2px var(--line);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -855,7 +878,7 @@
 }
 .lp-checkbox--checked {
   background: var(--primary);
-  border-color: var(--primary);
+  box-shadow: none;
 }
 
 @media (max-width: 640px) {
@@ -863,6 +886,6 @@
     gap: 8px;
   }
   .lp-main {
-    padding: 18px 16px 70px;
+    padding: 24px 16px 70px;
   }
 }

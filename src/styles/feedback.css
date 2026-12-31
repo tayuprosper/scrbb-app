@@ -30,13 +30,12 @@
 .sb-fb__card {
   padding: 36px;
   background: var(--card);
-  border: 1px solid var(--line);
-  border-bottom-width: 6px;
-  border-radius: 28px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .sb-fb__card h1 {
-  font-weight: 900;
+  font-weight: 800;
   font-size: clamp(2rem, 5vw, 2.75rem);
   line-height: 1.08;
   letter-spacing: -0.03em;
@@ -78,28 +77,26 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
-  border: 2px solid var(--line);
-  border-bottom-width: 4px;
-  border-radius: 14px;
+  padding: 10px 16px;
+  border-radius: 100px;
   background: var(--card);
-  font-weight: 700;
+  box-shadow: var(--shadow-xs);
+  font-weight: 600;
   font-size: 15px;
   cursor: pointer;
   user-select: none;
   transition:
-    border-color 0.15s ease,
+    box-shadow 0.15s ease,
     background 0.15s ease,
     transform 0.08s ease;
 }
 
 .sb-fb__kind:hover {
-  border-color: #cfcaff;
+  box-shadow: var(--shadow-sm);
 }
 
 .sb-fb__kind:active {
-  transform: translateY(2px);
-  border-bottom-width: 2px;
+  transform: scale(0.97);
 }
 
 .sb-fb__kind input {
@@ -155,15 +152,14 @@
   display: block;
   width: 100%;
   padding: 14px 16px;
-  border: 2px solid var(--line);
+  border: none;
   border-radius: 16px;
   background: var(--bg);
   color: var(--ink);
   font: inherit;
   font-size: 16px; /* 16px stops phones zooming in on tap */
-  transition:
-    border-color 0.15s ease,
-    background 0.15s ease;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  transition: box-shadow 0.15s ease;
 }
 
 .sb-fb__field textarea {
@@ -180,7 +176,7 @@
 .sb-fb__field textarea:focus,
 .sb-fb__field input:focus {
   outline: none;
-  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1.5px var(--primary);
   background: var(--card);
 }
 
@@ -242,7 +238,6 @@
   margin-bottom: 20px;
   border-radius: 50%;
   background: var(--success);
-  box-shadow: 0 5px 0 var(--success-dark);
   color: #fff;
   font-size: 38px;
   animation: sb-tick 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both;

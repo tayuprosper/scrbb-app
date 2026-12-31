@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import GoogleButton from "@/components/learn/GoogleButton";
 
 function friendlyError(message: string) {
   const m = message.toLowerCase();
@@ -151,6 +152,9 @@ function SignupForm() {
             {busy ? "Please wait..." : "Create account"}
           </button>
         </form>
+
+        <div className="lp-divider">or</div>
+        <GoogleButton next={next} />
 
         <p className="lp-hint">
           Already have an account?{" "}

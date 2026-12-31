@@ -3,19 +3,11 @@ import { IoChevronDown } from "react-icons/io5";
 const QA = [
   {
     q: "Is Scrbb free?",
-    a: "Yes. The app is free to download, free courses are free in full, and you can read the first 3 lessons of every Pro course without paying. Scrbb Pro unlocks everything else.",
+    a: "Yes. Creating an account is free, free courses are free in full, and you can read the first 3 lessons of every Pro course without paying. Scrbb Pro unlocks everything else.",
   },
   {
-    q: "Why is it only on Android?",
-    a: "Most of our learners use Android phones, so we started there. Scrbb will come to the Google Play Store and to iPhone later. This page will link to them as soon as they're live.",
-  },
-  {
-    q: "How do I install the app from this website?",
-    a: "Tap Download for Android and open the file when it finishes. Android will ask you to allow installing apps from your browser: tap Settings, switch on Allow from this source, then go back and tap Install.",
-  },
-  {
-    q: "Android says the app could be harmful. Is it safe?",
-    a: "Android shows this warning for every app installed from outside the Play Store, not just Scrbb. The app is safe as long as you download it from this website. Never install a Scrbb file someone forwards to you from elsewhere.",
+    q: "Do I need to download anything?",
+    a: "No. Scrbb runs right in your browser on your phone or computer. Create an account and your first lesson is one tap away.",
   },
   {
     q: "Do I need internet to learn?",
@@ -27,11 +19,15 @@ const QA = [
   },
   {
     q: "How do I pay for Pro?",
-    a: "In the app, open Plans, choose monthly, 3 months or yearly, and enter your MTN Mobile Money or Orange Money number. Approve the prompt on your phone and Pro starts straight away.",
+    a: "On Scrbb, go to Scrbb Pro, choose monthly, 3 months or yearly, and enter your MTN Mobile Money or Orange Money number. Approve the prompt on your phone and Pro starts straight away.",
   },
   {
     q: "What happens to my progress if my Pro plan ends?",
     a: "You keep everything you've completed. You just can't open new Pro lessons until you renew.",
+  },
+  {
+    q: "Is there still an Android app?",
+    a: "Yes, for people who prefer it. Everything on the app is also on the website now, and the two stay in sync since they share the same account.",
   },
 ];
 

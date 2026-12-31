@@ -8,14 +8,13 @@ import BuiltForHere from "@/components/BuiltForHere";
 import Courses from "@/components/Courses";
 import Plans from "@/components/Plans";
 import Faq from "@/components/Faq";
-import Download from "@/components/Download";
+import FinalCta from "@/components/FinalCta";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/courseSeo";
-import { DOWNLOAD } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-// Tells Google who Scrbb is and that this is an Android app.
+// Tells Google who Scrbb is and that this is a web app, not a native install.
 // Don't add ratings here until there are real ones: Google penalises made-up reviews.
 const ABOUT = {
   "@context": "https://schema.org",
@@ -37,14 +36,12 @@ const ABOUT = {
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
     {
-      "@type": "MobileApplication",
+      "@type": "WebApplication",
       name: "Scrbb",
-      url: `${SITE_URL}/`,
+      url: `${SITE_URL}/learn`,
       description: "Short, practical courses for life and work in Cameroon, with a quiz after every lesson.",
       applicationCategory: "EducationalApplication",
-      operatingSystem: "Android",
-      softwareVersion: DOWNLOAD.version,
-      downloadUrl: DOWNLOAD.apkUrl,
+      browserRequirements: "Requires a modern web browser",
       offers: { "@type": "Offer", price: "0", priceCurrency: "XAF" },
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
@@ -65,7 +62,7 @@ export default function HomePage() {
         <Courses />
         <Plans />
         <Faq />
-        <Download />
+        <FinalCta />
       </main>
       <Footer />
     </div>

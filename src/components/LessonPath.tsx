@@ -1,8 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { IoCheckmark, IoLogoAndroid, IoMap } from "react-icons/io5";
-import { DOWNLOAD } from "@/lib/site";
+import { IoCheckmark, IoMap } from "react-icons/io5";
 import { useInView } from "@/lib/useInView";
 import GameButton from "./GameButton";
 
@@ -87,7 +86,7 @@ export default function LessonPath() {
       <div className="sb-wrap">
         <div className="sb-head sb-head--center">
           <h2>One lesson a day. That's the whole plan.</h2>
-          <p>Scrbb works like the path you follow in the app. Scroll down and watch it fill in.</p>
+          <p>Scrbb works like a path. Scroll down and watch it fill in.</p>
         </div>
 
         <ol className="sb-path">
@@ -104,10 +103,8 @@ export default function LessonPath() {
             </div>
             <div className="sb-stop__card sb-stop__card--cta">
               <h3>Start your path</h3>
-              <p>Get the app and read your first lesson today. It's free.</p>
-              <GameButton href={DOWNLOAD.apkUrl} download icon={<IoLogoAndroid />}>
-                Download for Android
-              </GameButton>
+              <p>Create a free account and read your first lesson today.</p>
+              <GameButton href="/signup">Start learning free</GameButton>
             </div>
           </li>
         </ol>

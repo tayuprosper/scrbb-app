@@ -71,7 +71,7 @@ export const COURSES: Course[] = [
     faq: [
       {
         q: "Is the accounting course really free?",
-        a: "Yes. Every lesson and quiz in Accounting Basics is free in the Scrbb app.",
+        a: "Yes. Every lesson and quiz in Accounting Basics is free on Scrbb.",
       },
       {
         q: "Do I need to know accounting already?",
@@ -306,7 +306,7 @@ export const COURSES: Course[] = [
     faq: [
       {
         q: "Is Stay Safe Online free?",
-        a: "Yes, the whole course is free in the Scrbb app.",
+        a: "Yes, the whole course is free on Scrbb.",
       },
       {
         q: "What should I do if I've been scammed on MoMo or Orange Money?",

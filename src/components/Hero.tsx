@@ -1,34 +1,31 @@
-import { IoCheckmarkCircle, IoLogoAndroid } from "react-icons/io5";
-import { DOWNLOAD } from "@/lib/site";
+import { IoCheckmarkCircle } from "react-icons/io5";
 import GameButton from "./GameButton";
-import PhoneMockup from "./PhoneMockup";
+import ProductPreview from "./ProductPreview";
 
 export default function Hero() {
   return (
     <section className="sb-hero" id="top">
+      <div className="sb-hero__glow" aria-hidden="true" />
       <div className="sb-wrap sb-hero__inner">
-        <div className="sb-hero__copy">
-          <h1 className="sb-hero__title">Learn skills that pay, five minutes at a time.</h1>
-          <p className="sb-hero__lead">
-            Short, practical lessons on money, AI, business, careers and staying safe online, written for
-            Cameroon. Read a lesson, pass the quiz, move on to the next.
-          </p>
+        <h1 className="sb-hero__title">Learn skills that pay, five minutes at a time.</h1>
+        <p className="sb-hero__lead">
+          Short, practical lessons on money, AI, business, careers and staying safe online, written for
+          Cameroon. Read a lesson, pass the quiz, move on to the next — right in your browser.
+        </p>
 
-          <div className="sb-hero__actions">
-            <GameButton href={DOWNLOAD.apkUrl} download size="lg" icon={<IoLogoAndroid />}>
-              Download for Android
-            </GameButton>
-            <a className="sb-link" href="#how">
-              See how it works
-            </a>
-          </div>
-
-          <p className="sb-hero__note">Free to download ({DOWNLOAD.size}). Android only for now, iPhone later.</p>
+        <div className="sb-hero__actions">
+          <GameButton href="/signup" size="lg">
+            Start learning free
+          </GameButton>
+          <a className="sb-link" href="#how">
+            See how it works
+          </a>
         </div>
 
+        <p className="sb-hero__note">No install, no app store. Just sign up and start your first lesson.</p>
+
         <div className="sb-hero__visual">
-          <div className="sb-hero__halo" aria-hidden="true" />
-          <PhoneMockup />
+          <ProductPreview />
           <div className="sb-toast" aria-hidden="true">
             <IoCheckmarkCircle />
             <div>

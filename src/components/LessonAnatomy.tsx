@@ -1,6 +1,6 @@
 import { IoBulb, IoCheckmarkCircle } from "react-icons/io5";
 
-// A real lesson from Accounting Basics, shown the way the app shows it
+// A real lesson from Accounting Basics, shown the way Scrbb shows it
 export default function LessonAnatomy() {
   return (
     <section className="sb-section sb-section--tint">
@@ -9,7 +9,7 @@ export default function LessonAnatomy() {
           <h2>Every lesson follows the same simple recipe.</h2>
           <p>
             No long videos, no textbooks. This is the first lesson of Accounting Basics, exactly as it looks
-            in the app.
+            on Scrbb.
           </p>
         </div>
 
