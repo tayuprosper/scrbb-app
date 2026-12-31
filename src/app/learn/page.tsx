@@ -132,6 +132,19 @@ export default function DashboardPage() {
         {name ? `Hi ${name}` : "Welcome back"}
       </p>
 
+      {otherTracks.length > 0 && (
+        <div className="lp-chip-row" style={{ marginBottom: 20 }}>
+          {otherTracks.map((t) => (
+            <Link key={t.id} href="/learn/explore" className="lp-chip">
+              <span className="lp-chip__icon" style={{ background: t.cover_color ?? "var(--primary)" }}>
+                <CoverIcon name={t.cover_icon ?? "book"} size={16} color="#fff" />
+              </span>
+              {t.title}
+            </Link>
+          ))}
+        </div>
+      )}
+
       {active && currentLesson ? (
         <Link href={`/learn/module/${active.id}`} className="lp-hero" style={{ display: "block", textDecoration: "none" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -225,21 +238,6 @@ export default function DashboardPage() {
         </>
       )}
 
-      {otherTracks.length > 0 && (
-        <div style={{ marginTop: 28 }}>
-          <p className="lp-section-title">Explore more</p>
-          <div className="lp-chip-row">
-            {otherTracks.map((t) => (
-              <Link key={t.id} href="/learn/explore" className="lp-chip">
-                <span className="lp-chip__icon" style={{ background: t.cover_color ?? "var(--primary)" }}>
-                  <CoverIcon name={t.cover_icon ?? "book"} size={16} color="#fff" />
-                </span>
-                {t.title}
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 }

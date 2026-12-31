@@ -886,7 +886,7 @@ html:has(.sb-page) {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
   gap: 32px;
-  align-items: center;
+  align-items: start;
 }
 
 .sb-anatomy__note {
@@ -894,13 +894,14 @@ html:has(.sb-page) {
   font-size: 15px;
   position: relative;
   padding-right: 28px;
+  padding-top: 22px;
 }
 
 .sb-anatomy__note::after {
   content: "";
   position: absolute;
   right: 0;
-  top: 50%;
+  top: 32px;
   width: 18px;
   border-top: 2px dashed var(--locked);
 }
