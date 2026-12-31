@@ -65,7 +65,7 @@ export default function ExplorePage() {
           onChange={(e) => setQuery(e.target.value)}
         />
         {query && (
-          <button onClick={() => setQuery("")} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--muted)" }} aria-label="Clear">
+          <button onClick={() => setQuery("")} className="lp-icon-btn" style={{ width: 36, height: 36, fontSize: 15 }} aria-label="Clear">
             ✕
           </button>
         )}
@@ -112,7 +112,7 @@ export default function ExplorePage() {
                 )}
               </div>
               <div className="lp-course-card__body">
-                <p className="lp-course-card__title">{r.mod.title}</p>
+                <p className="lp-course-card__title" title={r.mod.title}>{r.mod.title}</p>
                 {r.mod.description && (
                   <p style={{ fontSize: 13, color: "var(--muted)", margin: 0 }}>{r.mod.description}</p>
                 )}

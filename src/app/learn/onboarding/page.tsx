@@ -169,11 +169,7 @@ export default function OnboardingPage() {
     <div style={{ maxWidth: 520, margin: "0 auto" }}>
       {step >= 1 && step <= QUESTION_STEPS && (
         <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 20 }}>
-          <button
-            onClick={() => setStep(step - 1)}
-            style={{ background: "none", border: "none", cursor: "pointer", fontSize: 20, color: "var(--muted)" }}
-            aria-label="Back"
-          >
+          <button onClick={() => setStep(step - 1)} className="lp-icon-btn" style={{ fontSize: 20 }} aria-label="Back">
             ←
           </button>
           <div className="lp-onboard-track" style={{ flex: 1 }}>

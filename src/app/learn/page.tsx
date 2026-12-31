@@ -265,7 +265,7 @@ function ModuleCard({ m, done, badge }: { m: ModStat; done: Set<string>; badge?:
         )}
       </div>
       <div className="lp-course-card__body">
-        <p className="lp-course-card__title">{m.title}</p>
+        <p className="lp-course-card__title" title={m.title}>{m.title}</p>
         <div className="lp-progress">
           <div className="lp-progress__fill" style={{ width: `${pct}%` }} />
         </div>

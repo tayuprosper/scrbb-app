@@ -93,7 +93,7 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
   return (
     <div className="lp-narrow">
       <div className="lp-lesson-topbar" style={{ margin: "-24px -20px 0", top: 65 }}>
-        <button onClick={close} aria-label="Close" style={{ background: "none", border: "none", cursor: "pointer", fontSize: 18 }}>
+        <button onClick={close} aria-label="Close" className="lp-icon-btn">
           ✕
         </button>
         <div className="lp-progress" style={{ flex: 1 }}>
