@@ -36,16 +36,21 @@ export function CourseCard({ c, headingLevel = 3 }: { c: Course; headingLevel?: 
   return (
     <li>
       <Link href={`/courses/${c.slug}`} prefetch={false} className={`${s.card} ${s.courseCard}`}>
-        <ModuleCover color={c.color} icon={c.icon} />
-        <div className={s.cardBody}>
-          <div className={s.chips}>
+        <div className={s.coverWrap}>
+          <ModuleCover color={c.color} icon={c.icon} height={168} />
+          <span className={s.floatBadge}>
             <PlanTag plan={c.plan} />
-            {c.comingSoon ? <span className={s.chip}>Coming soon</span> : null}
-            {count ? <span className={s.chip}>{count} lessons</span> : null}
-          </div>
+          </span>
+          {c.comingSoon && <span className={s.soonBadge}>Coming soon</span>}
+        </div>
+        <div className={s.cardBody}>
           <Heading className={s.cardTitle}>{c.title}</Heading>
           <p className={s.cardBlurb}>{c.blurb}</p>
-          <span className={s.cardMore}>See the course →</span>
+          <div className={s.courseChips}>
+            <span className={s.chip}>{c.level}</span>
+            {count ? <span className={s.chip}>{count} lessons</span> : null}
+            {c.plan === "pro" && !c.comingSoon ? <span className={s.chip}>First 3 free</span> : null}
+          </div>
         </div>
       </Link>
     </li>

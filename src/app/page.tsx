@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
+import Stats from "@/components/Stats";
+import BrowseSubjects from "@/components/BrowseSubjects";
 import LessonPath from "@/components/LessonPath";
 import LessonAnatomy from "@/components/LessonAnatomy";
 import BuiltForHere from "@/components/BuiltForHere";
@@ -56,6 +58,8 @@ export default function HomePage() {
       <Nav />
       <main>
         <Hero />
+        <Stats />
+        <BrowseSubjects />
         <LessonPath />
         <LessonAnatomy />
         <BuiltForHere />

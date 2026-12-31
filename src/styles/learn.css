@@ -889,3 +889,55 @@
     padding: 24px 16px 70px;
   }
 }
+
+/* ---------- Mascot ---------- */
+
+.sb-mascot--bounce {
+  animation: lp-mascot-bounce 1.6s ease-in-out infinite;
+}
+
+@keyframes lp-mascot-bounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-3deg);
+  }
+}
+
+.lp-onboard-track {
+  position: relative;
+  padding-top: 34px;
+  margin-bottom: 6px;
+}
+
+.lp-onboard-track__walker {
+  position: absolute;
+  top: -4px;
+  transform: translateX(-50%);
+  transition: left 0.45s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.lp-speech {
+  position: relative;
+  display: inline-block;
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  border-radius: 16px;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.lp-speech::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  transform: translateX(-50%);
+  border-width: 7px 6px 0;
+  border-style: solid;
+  border-color: var(--card) transparent transparent;
+}

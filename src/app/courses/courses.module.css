@@ -380,6 +380,27 @@
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
 }
+.coverWrap {
+  position: relative;
+}
+.floatBadge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  box-shadow: var(--shadow-sm);
+  border-radius: 100px;
+}
+.soonBadge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: rgba(27, 27, 47, 0.8);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+}
 .cardBody {
   display: flex;
   flex: 1;
@@ -397,9 +418,10 @@
   font-size: 15px;
   color: var(--muted);
 }
-.cardMore {
+.courseChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-top: auto;
   padding-top: 14px;
-  font-weight: 700;
-  color: var(--primary);
 }

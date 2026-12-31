@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/lib/useAuth";
 import ModuleCover from "@/components/ModuleCover";
+import Mascot from "@/components/Mascot";
 import { CoverIcon } from "@/lib/icon-map";
 
 type Option<T extends string | number> = { value: T; label: string; hint?: string; icon: string };
@@ -175,34 +176,24 @@ export default function OnboardingPage() {
           >
             ←
           </button>
-          <div className="lp-progress" style={{ flex: 1 }}>
-            <div className="lp-progress__fill" style={{ width: `${(step / QUESTION_STEPS) * 100}%`, background: "var(--primary)" }} />
+          <div className="lp-onboard-track" style={{ flex: 1 }}>
+            <div
+              className="lp-onboard-track__walker"
+              style={{ left: `${(step / QUESTION_STEPS) * 100}%` }}
+            >
+              <Mascot size={40} />
+            </div>
+            <div className="lp-progress">
+              <div className="lp-progress__fill" style={{ width: `${(step / QUESTION_STEPS) * 100}%`, background: "var(--primary)" }} />
+            </div>
           </div>
         </div>
       )}
 
       {step === 0 && (
         <div style={{ textAlign: "center", paddingTop: 20 }}>
-          <div
-            style={{
-              width: 96,
-              height: 96,
-              borderRadius: 28,
-              background: "var(--primary)",
-              color: "#fff",
-              fontSize: 52,
-              fontWeight: 900,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              margin: "0 auto",
-              transform: "rotate(-6deg)",
-              boxShadow: "0 6px 0 var(--primary-dark)",
-            }}
-          >
-            S
-          </div>
-          <h1 style={{ fontSize: 28, fontWeight: 800, color: "var(--ink)", marginTop: 32 }}>
+          <Mascot size={120} mood="happy" />
+          <h1 style={{ fontSize: 28, fontWeight: 800, color: "var(--ink)", marginTop: 20 }}>
             {name ? `Welcome, ${name}!` : "Welcome to Scrbb!"}
           </h1>
           <p style={{ color: "var(--muted)", marginTop: 10 }}>
@@ -351,24 +342,11 @@ function PlanReady({ name, plan, daily }: { name: string; plan: Plan | null; dai
   return (
     <div>
       <div style={{ textAlign: "center", marginTop: 16 }}>
-        <div
-          style={{
-            width: 76,
-            height: 76,
-            borderRadius: "50%",
-            background: "var(--success)",
-            color: "#fff",
-            fontSize: 32,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            margin: "0 auto",
-            boxShadow: "0 5px 0 var(--success-dark)",
-          }}
-        >
-          ✓
+        <Mascot size={96} mood="happy" />
+        <div style={{ marginTop: 14 }}>
+          <span className="lp-speech">Nice! Let&apos;s go.</span>
         </div>
-        <h1 style={{ fontSize: 26, fontWeight: 800, color: "var(--ink)", marginTop: 20 }}>
+        <h1 style={{ fontSize: 26, fontWeight: 800, color: "var(--ink)", marginTop: 16 }}>
           {name ? `Your plan is ready, ${name}!` : "Your plan is ready!"}
         </h1>
         {daily && <p style={{ color: "var(--muted)", marginTop: 6 }}>{daily} minutes a day. Come back daily to build your streak.</p>}
